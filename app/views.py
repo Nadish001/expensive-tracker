@@ -39,7 +39,8 @@ def propage(request):
     total = 0
     for p in posts:
         total = total + p.amount
-    return render(request,'profile1.html',{'pro':pro,'posts':posts,'total':total})
+    balance = pro.income - total
+    return render(request,'profile1.html',{'pro':pro,'posts':posts,'total':total,'balance':balance})
 
 
 def profileedit(request):

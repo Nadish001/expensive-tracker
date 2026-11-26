@@ -8,6 +8,7 @@ class Pro(models.Model):
     email = models.EmailField(blank=True)
     phone = models.IntegerField(null=True)
     pro_pic  = models.ImageField(upload_to='profile',blank=True)
+    income = models.PositiveIntegerField(default=0, verbose_name='Income total')
     def __str__(self):
         return self.user.username
 

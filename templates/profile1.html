@@ -22,6 +22,25 @@
 </div>
 
 <div class="section-head">
+    <h2>Income and balance</h2>
+    <a class="btn inline" href="{% url 'profileedit1' %}">Update income</a>
+</div>
+<div class="card balance-summary">
+    <div>
+        <span>Income total</span>
+        <strong>₹{{ pro.income }}</strong>
+    </div>
+    <div>
+        <span>Total expenses</span>
+        <strong>₹{{ total }}</strong>
+    </div>
+    <div>
+        <span>Available balance</span>
+        <strong>₹{{ balance }}</strong>
+    </div>
+</div>
+
+<div class="section-head">
     <h2>Your expenses</h2>
     <a class="btn inline" href="{% url 'addexp1' %}">Add expense</a>
 </div>
@@ -64,6 +83,23 @@
     }
     tfoot .amount{
         color: rgb(15, 118, 110);
+    }
+    .balance-summary {
+        display: flex;
+        justify-content: space-between;
+        gap: 20px;
+        flex-wrap: wrap;
+    }
+    .balance-summary div {
+        display: flex;
+        flex-direction: column;
+    }
+    .balance-summary span {
+        color: #5d6f7c;
+        font-size: .9rem;
+    }
+    .balance-summary strong {
+        font-size: 1.25rem;
     }
 </style>
 {% endblock %}
