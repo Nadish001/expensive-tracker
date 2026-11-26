@@ -1,0 +1,27 @@
+{% extends 'base1.html' %}
+{% block title %}Edit profile{% endblock %}
+{% block width %}narrow{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1>Edit profile</h1>
+    <p class="sub">Update your profile information.</p>
+
+    <form method="post" enctype="multipart/form-data" novalidate>
+        {% csrf_token %}
+        {% if form.non_field_errors %}
+            <div class="field"><div class="error">{{ form.non_field_errors }}</div></div>
+        {% endif %}
+        {% for field in form %}
+        <div class="field">
+            <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+            {{ field }}
+            {% for error in field.errors %}<div class="error">{{ error }}</div>{% endfor %}
+        </div>
+        {% endfor %}
+        <button type="submit" class="btn">Save profile</button>
+    </form>
+
+    <p class="switch"><a href="{% url 'expenses1' %}">Cancel</a></p>
+</div>
+{% endblock %}

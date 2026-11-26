@@ -1,0 +1,25 @@
+{% extends 'base1.html' %}
+{% block title %}Log in{% endblock %}
+{% block width %}narrow{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1>Log in</h1>
+    <p class="sub">Enter your details to view your expenses.</p>
+
+    <form method="post">
+        {% csrf_token %}
+        <div class="field">
+            <label for="n1">Username</label>
+            <input type="text" id="n1" name="n1" autocomplete="username" required autofocus>
+        </div>
+        <div class="field">
+            <label for="p1">Password</label>
+            <input type="password" id="p1" name="p1" autocomplete="current-password" required>
+        </div>
+        <button type="submit" class="btn">Log in</button>
+    </form>
+
+    <p class="switch">New here? <a href="{% url 'register1' %}">Create an account</a></p>
+</div>
+{% endblock %}

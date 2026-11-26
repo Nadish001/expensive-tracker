@@ -1,0 +1,28 @@
+{% extends 'base1.html' %}
+{% block title %}Create account{% endblock %}
+{% block width %}narrow{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1>Create account</h1>
+    <p class="sub">Register to start tracking your expenses.</p>
+
+    <form method="post" novalidate>
+        {% csrf_token %}
+        {% if form.non_field_errors %}
+            <div class="field"><div class="error">{{ form.non_field_errors }}</div></div>
+        {% endif %}
+        {% for field in form %}
+        <div class="field">
+            <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+            {{ field }}
+            {% if field.help_text %}<div class="help">{{ field.help_text|safe }}</div>{% endif %}
+            {% for error in field.errors %}<div class="error">{{ error }}</div>{% endfor %}
+        </div>
+        {% endfor %}
+        <button type="submit" class="btn">Create account</button>
+    </form>
+
+    <p class="switch">Already registered? <a href="{% url 'login1' %}">Log in</a></p>
+</div>
+{% endblock %}
