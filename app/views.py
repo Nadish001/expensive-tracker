@@ -1,9 +1,13 @@
-from django.shortcuts import render,redirect
-from django.contrib.auth import authenticate,login,logout
-from .forms import *
-from django.contrib.auth.models import User
+from django.contrib.auth import authenticate, login, logout
+from django.contrib.auth.decorators import login_required
 from django.contrib import messages
-from .models import *
+from django.db.models import Sum
+from django.shortcuts import get_object_or_404, redirect, render
+from django.views.decorators.http import require_POST
+
+from .forms import ExpenseForm, ProForm, RegForm
+from .models import Expenses, Pro
+
 
 def regpage(request):
     if request.method == 'POST':
@@ -14,54 +18,62 @@ def regpage(request):
             return redirect(inpage)
     else:
         form = RegForm()
-    return render(request,'reg1.html',{'form':form})
+    return render(request, 'reg1.html', {'form': form})
 
 def inpage(request):
-    if request.method =='POST':
-        n1=request.POST.get('n1')
-        p1=request.POST.get('p1')
-        # print(n1,p1)
-        user = authenticate(request,username=n1,password=p1)
+    if request.method == 'POST':
+        username = request.POST.get('n1')
+        password = request.POST.get('p1')
+        user = authenticate(request, username=username, password=password)
         if user:
-            login(request,user)
+            login(request, user)
             return redirect(propage)
         else:
-            print("invalid creditential")
-    return render(request,'login1.html')
+            messages.error(request, 'Invalid username or password.')
+    return render(request, 'login1.html')
 
+
+@require_POST
 def outpage(request):
     logout(request)
     return redirect(inpage)
 
+
+@login_required(login_url="login1")
 def propage(request):
-    pro = Pro.objects.get(user = request.user)
-    posts = Expenses.objects.filter(user = request.user)
-    total = 0
-    for p in posts:
-        total = total + p.amount
+    pro = get_object_or_404(Pro, user=request.user)
+    posts = Expenses.objects.filter(user=request.user)
+    total = posts.aggregate(total=Sum("amount"))["total"] or 0
     balance = pro.income - total
-    return render(request,'profile1.html',{'pro':pro,'posts':posts,'total':total,'balance':balance})
+    return render(
+        request,
+        'profile1.html',
+        {'pro': pro, 'posts': posts, 'total': total, 'balance': balance},
+    )
 
 
+@login_required(login_url="login1")
 def profileedit(request):
-    pro = Pro.objects.get(user=request.user)
-    if request.method =='POST':
-        form = Proform(request.POST,request.FILES,instance=pro)
+    pro = get_object_or_404(Pro, user=request.user)
+    if request.method == 'POST':
+        form = ProForm(request.POST, request.FILES, instance=pro)
         if form.is_valid():
             form.save()
             return redirect(propage)
     else:
-        form = Proform(instance=pro)
-    return render(request,'profileedit.html',{"form":form})
+        form = ProForm(instance=pro)
+    return render(request, 'profileedit.html', {'form': form})
 
+
+@login_required(login_url="login1")
 def addexp(request):
     if request.method == 'POST':
-        form = Expform(request.POST)
+        form = ExpenseForm(request.POST)
         if form.is_valid():
-            data = form.save(commit=False)
-            data.user = request.user
-            data.save()
+            expense = form.save(commit=False)
+            expense.user = request.user
+            expense.save()
             return redirect(propage)
     else:
-        form = Expform
-    return render(request,'addexp.html',{'form':form})
+        form = ExpenseForm()
+    return render(request, 'addexp.html', {'form': form})

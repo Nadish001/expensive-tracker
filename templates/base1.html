@@ -45,6 +45,16 @@ a:hover { text-decoration: underline; }
 .topbar nav { display: flex; gap: 20px; }
 .topbar nav a { color: #cfe3e0; font-weight: 500; }
 .topbar nav a:hover { color: #fff; text-decoration: none; }
+.topbar nav form { display: flex; align-items: center; }
+.topbar nav button {
+    padding: 0;
+    color: #cfe3e0;
+    background: none;
+    border: 0;
+    font: inherit;
+    cursor: pointer;
+}
+.topbar nav button:hover { color: #fff; }
 
 .container { max-width: 960px; margin: 32px auto; padding: 0 20px; }
 .container.narrow { max-width: 440px; }
@@ -132,6 +142,7 @@ a:hover { text-decoration: underline; }
 }
 .section-head h2 { font-size: 1.2rem; font-weight: 800; }
 
+.table-wrap { width: 100%; overflow-x: auto; border-radius: 10px; }
 table { width: 100%; border-collapse: collapse; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
 th, td { padding: 13px 18px; text-align: left; }
 thead th { background: #f6f9fb; font-size: .85rem; color: var(--muted); font-weight: 600; border-bottom: 1px solid var(--line); }
@@ -142,6 +153,7 @@ td.amount, th.amount { text-align: right; font-variant-numeric: tabular-nums; fo
 
 @media (max-width: 560px) {
     .topbar { padding: 12px 16px; }
+    .topbar nav { gap: 12px; }
     .card { padding: 22px; }
     th, td { padding: 11px 12px; }
 }
@@ -155,7 +167,10 @@ td.amount, th.amount { text-align: right; font-variant-numeric: tabular-nums; fo
     <nav>
         {% if user.is_authenticated %}
             <a href="{% url 'expenses1' %}">{{request.user}}</a>
-            <a href="{% url 'logout1' %}">Log out</a>
+            <form method="post" action="{% url 'logout1' %}">
+                {% csrf_token %}
+                <button type="submit">Log out</button>
+            </form>
         {% else %}
             <a href="{% url 'login1' %}">Log in</a>
             <a href="{% url 'register1' %}">Register</a>

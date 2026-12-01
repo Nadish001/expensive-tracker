@@ -1,14 +1,11 @@
 from django.contrib.auth.models import User
-from .models import *
-from django.db.models.signals import post_save,post_delete
+from django.db.models.signals import post_save
 from django.dispatch import receiver
 
-# if user created then need to create an profile using this user 
+from .models import Pro
 
-@receiver(post_save,sender=User)
+
+@receiver(post_save, sender=User)
 def addprofile(sender, instance, created, **kwargs):
-    if created:         #check if the object has been created
-        user = instance     #instance of sender means obj of cls
-        Pro.objects.create(
-            user=user
-        )
+    if created:
+        Pro.objects.create(user=instance)
